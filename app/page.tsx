@@ -67,6 +67,9 @@ export default function HomePage() {
             <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.35] tracking-tight md:text-4xl md:leading-[1.25]">
               {home.title}
             </h1>
+            <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.35] tracking-tight md:text-4xl md:leading-[1.25]">
+              {home.titleMain}
+            </h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-ivory/80 md:text-lg">
               {home.lead}
             </p>
@@ -96,38 +99,29 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          {/* <div className="md:col-span-5">
-            <div className="relative mx-auto max-w-sm">
-              <div className="absolute -bottom-3 -left-3 hidden h-full w-full border border-bronze/70 sm:block" />
-              <div className="relative bg-[#071526] px-8 py-10">
-                <Image src={heroImage} alt="نشان مارو" className="mx-auto h-auto w-full max-w-[220px]" />
-                <p className="mt-4 text-center font-display text-sm tracking-[0.32em] text-ivory/80">MARUSPAND</p>
-              </div>
-            </div>
-          </div> */}
         </Container>
       </section>
 
       <section className="border-b border-stone/30 bg-white dark:border-white/10 dark:bg-[#14161b]">
         <Reveal>
-        <Container className="grid gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
-          {advantages.map((item, index) => (
-            <article
-              key={item.title}
-              className="border border-stone/30 px-5 py-6 dark:border-white/10"
-            >
-              <p className="font-display text-sm tracking-[0.2em] text-bronze">
-                0{index + 1}
-              </p>
-              <h2 className="mt-3 text-lg font-semibold text-navy dark:text-ivory">
-                {item.title}
-              </h2>
-              <p className="mt-2 text-sm leading-7 text-muted dark:text-stone">
-                {item.text}
-              </p>
-            </article>
-          ))}
-        </Container>
+          <Container className="grid gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+            {advantages.map((item, index) => (
+              <article
+                key={item.title}
+                className="border border-stone/30 px-5 py-6 dark:border-white/10"
+              >
+                <p className="font-display text-sm tracking-[0.2em] text-bronze">
+                  0{index + 1}
+                </p>
+                <h2 className="mt-3 text-lg font-semibold text-navy dark:text-ivory">
+                  {item.title}
+                </h2>
+                <p className="mt-2 text-sm leading-7 text-muted dark:text-stone">
+                  {item.text}
+                </p>
+              </article>
+            ))}
+          </Container>
         </Reveal>
       </section>
 
@@ -158,23 +152,75 @@ export default function HomePage() {
             ))}
           </div>
           <div className="py-16">
-            <div>
-              <h2 className="text-3xl font-semibold text-navy dark:text-ivory">برندهای منتخب</h2>
-            </div>
-            <p className="text-2xl font-bold text-center mb-10">
-              {brands.title}
-            </p>
+            {/* Section Header */}
+            <div className="mb-10 flex items-center justify-between">
+              <div>
+                <span className="mb-3 block text-sm font-medium text-gold">
+                  برندهای معتبر
+                </span>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+                <h2 className="text-3xl font-semibold text-navy dark:text-ivory">
+                  برندهای منتخب
+                </h2>
+              </div>
+
+              <div className="hidden sm:block h-px flex-1 mx-8 bg-gray-200 dark:bg-white/10" />
+            </div>
+
+            
+
+            {/* Brands Grid */}
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
               {brands.items.map((brand) => (
-                <div key={brand.id}>
+                <div
+                  key={brand.id}
+                  className="group relative flex h-36 items-center justify-center
+        overflow-hidden rounded-2xl border border-gray-100
+        bg-white p-6 shadow-sm
+        transition-all duration-500 ease-out
+        hover:-translate-y-2 hover:border-gold/40
+        hover:shadow-[0_15px_40px_rgba(0,0,0,0.08)]
+        dark:border-white/10 dark:bg-navy/40
+        dark:hover:border-gold/40"
+                >
+                  {/* Hover Background */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-br
+          from-gold/0 via-gold/0 to-gold/0
+          transition-all duration-500
+          group-hover:from-gold/5 group-hover:via-transparent
+          group-hover:to-gold/10"
+                  />
+
+                  {/* Top Accent */}
+                  <div
+                    className="absolute top-0 left-1/2 h-1 w-0
+          -translate-x-1/2 rounded-full bg-gold
+          transition-all duration-500
+          group-hover:w-1/2"
+                  />
+
+                  {/* Brand Logo */}
                   <Image
                     src={brand.img}
                     alt={`نشان ${brand.name}`}
                     width={140}
                     height={80}
-                    className="w-full h-20 object-contain"
+                    className="relative z-10 h-20 w-full object-contain
+          transition-all duration-500 ease-out
+          group-hover:scale-110"
                   />
+
+                  {/* Brand Name */}
+                  <span
+                    className="absolute bottom-3 text-xs font-medium
+          text-navy/50 opacity-0 translate-y-2
+          transition-all duration-300
+          group-hover:translate-y-0 group-hover:opacity-100
+          dark:text-ivory/50"
+                  >
+                    {brand.name}
+                  </span>
                 </div>
               ))}
             </div>
@@ -286,16 +332,29 @@ export default function HomePage() {
                 title="مقالات روغن و گریس صنعتی"
                 description="راهنمای انتخاب، کاربرد و نگهداری. متن‌ها برای خواندن نوشته شده‌اند، نه برای تکرار نام محصول."
               />
-              <Link href="/articles" className="text-sm font-medium text-navy underline decoration-bronze underline-offset-4 dark:text-ivory">
+              <Link
+                href="/articles"
+                className="text-sm font-medium text-navy underline decoration-bronze underline-offset-4 dark:text-ivory"
+              >
                 همه مقالات
               </Link>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {posts.map((post) => (
-                <Link key={post.slug} href={`/articles/${post.slug}`} className="border border-stone/35 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-navy motion-reduce:transform-none dark:border-white/10 dark:bg-[#16181d]">
-                  <p className="text-xs text-bronze-deep dark:text-bronze-light">{post.publishedAt}</p>
-                  <h3 className="mt-2 text-lg font-semibold text-navy dark:text-ivory">{post.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted dark:text-stone">{post.excerpt}</p>
+                <Link
+                  key={post.slug}
+                  href={`/articles/${post.slug}`}
+                  className="border border-stone/35 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-navy motion-reduce:transform-none dark:border-white/10 dark:bg-[#16181d]"
+                >
+                  <p className="text-xs text-bronze-deep dark:text-bronze-light">
+                    {post.publishedAt}
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold text-navy dark:text-ivory">
+                    {post.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-muted dark:text-stone">
+                    {post.excerpt}
+                  </p>
                 </Link>
               ))}
             </div>
