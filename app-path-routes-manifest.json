@@ -1,0 +1,12 @@
+{
+  "/api/contact/route": "/api/contact",
+  "/api/assistant/route": "/api/assistant",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/contact/page": "/contact",
+  "/cart/page": "/cart",
+  "/page": "/",
+  "/products/[slug]/page": "/products/[slug]",
+  "/services/page": "/services",
+  "/products/page": "/products"
+}
