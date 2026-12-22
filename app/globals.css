@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory font-sans text-charcoal antialiased dark:bg-[#101114] dark:text-ivory;
+}
+
+::selection {
+  background: #8b6f47;
+  color: #f6f4ed;
+}
+
+:focus-visible {
+  outline: 2px solid #8b6f47;
+  outline-offset: 3px;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to left, rgba(246, 244, 237, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 244, 237, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to left, #000 10%, transparent 78%);
+}
+
+.rise,
+.reveal {
+  animation: rise 0.7s ease both;
+}
+
+.reveal-late {
+  animation-delay: 0.12s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise,
+  .reveal {
+    animation: none;
+  }
+}
+
+.article-body p + p {
+  margin-top: 1rem;
+}
